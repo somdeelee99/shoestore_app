@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 
 import '../../../../core/routes/app_routes.dart';
@@ -13,7 +14,13 @@ class OrderSuccessController extends GetxController {
     final args = Get.arguments;
     if (args is OrderModel) {
       order.value = args;
-      Get.find<CheckoutService>().reset();
+      // onInit runs while this route is being built, so mutating the shared
+      // CheckoutService here would mark still-mounted Obx widgets (e.g. the
+      // review page during the transition) dirty mid-build, throwing
+      // "setState() or markNeedsBuild() called during build".
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!isClosed) Get.find<CheckoutService>().reset();
+      });
     }
   }
 

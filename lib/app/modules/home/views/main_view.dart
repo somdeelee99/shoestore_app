@@ -42,15 +42,16 @@ class _MainViewState extends State<MainView> {
     return Obx(
       () => Scaffold(
         body: IndexedStack(index: controller.index.value, children: _pages),
-        floatingActionButton: controller.index.value == 2
-            ? null
-            : FloatingActionButton(
-                onPressed: () => Get.toNamed(AppRoutes.cart),
-                backgroundColor: AppColors.primary,
-                elevation: 4,
-                child: Icon(Icons.shopping_bag_outlined,
-                    color: Colors.white, size: 24.r),
-              ),
+        floatingActionButton:
+            controller.index.value == 2 || controller.index.value == 3
+                ? null
+                : FloatingActionButton(
+                    onPressed: () => Get.toNamed(AppRoutes.cart),
+                    backgroundColor: AppColors.primary,
+                    elevation: 4,
+                    child: Icon(Icons.shopping_bag_outlined,
+                        color: Colors.white, size: 24.r),
+                  ),
         bottomNavigationBar: Container(
           decoration: BoxDecoration(
             color: Colors.white,

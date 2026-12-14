@@ -19,9 +19,12 @@ class SettingsView extends GetView<SettingsController> {
         children: [
           if (controller.isLoggedIn) ...[
             _group('ບັນຊີ', [
-              _tile(Icons.person_outline_rounded, 'ແກ້ໄຂໂປຣໄຟລ໌', controller.openEditProfile),
-              _tile(Icons.location_on_outlined, 'ຈັດການທີ່ຢູ່', controller.openAddresses),
-              _tile(Icons.lock_outline_rounded, 'ປ່ຽນລະຫັດຜ່ານ', controller.changePassword),
+              _tile(Icons.person_outline_rounded, 'ແກ້ໄຂໂປຣໄຟລ໌',
+                  controller.openEditProfile),
+              _tile(Icons.location_on_outlined, 'ຈັດການທີ່ຢູ່',
+                  controller.openAddresses),
+              _tile(Icons.lock_outline_rounded, 'ປ່ຽນລະຫັດຜ່ານ',
+                  controller.changePassword),
             ]),
             SizedBox(height: 14.h),
           ],
@@ -42,37 +45,43 @@ class SettingsView extends GetView<SettingsController> {
                 controller.togglePromo,
               ),
             ),
-            _tile(Icons.inbox_outlined, 'ກ່ອງແຈ້ງເຕືອນ', controller.openNotifications, last: true),
+            _tile(Icons.inbox_outlined, 'ກ່ອງແຈ້ງເຕືອນ',
+                controller.openNotifications,
+                last: true),
           ]),
           SizedBox(height: 14.h),
           _group('ການສະແດງຜົນ', [
-            Obx(
-              () => Row(
-                children: [
-                  SizedBox(
-                    width: 110.w,
-                    child: Text('ພາສາ', style: TextStyle(fontSize: 12.5.sp, fontWeight: FontWeight.w500)),
+            Row(
+              children: [
+                SizedBox(
+                  width: 110.w,
+                  child: Text('ພາສາ',
+                      style: TextStyle(
+                          fontSize: 12.5.sp, fontWeight: FontWeight.w500)),
+                ),
+                const Spacer(),
+                Obx(
+                  () => Row(
+                    children: [
+                      _langChip('ລາວ', 'lo'),
+                      SizedBox(width: 6.w),
+                      _langChip('EN', 'en'),
+                    ],
                   ),
-                  const Spacer(),
-                  Obx(
-                    () => Row(
-                      children: [
-                        _langChip('ລາວ', 'lo'),
-                        SizedBox(width: 6.w),
-                        _langChip('EN', 'en'),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
-            Obx(() => _switchTile(Icons.dark_mode_outlined, 'ໂໝດມືດ', controller.darkMode.value, controller.toggleDark)),
+            Obx(() => _switchTile(Icons.dark_mode_outlined, 'ໂໝດມືດ',
+                controller.darkMode.value, controller.toggleDark)),
           ]),
           SizedBox(height: 14.h),
           _group('ຂໍ້ມູນເພີ່ມເຕີມ', [
             _tile(Icons.info_outline_rounded, 'ກ່ຽວກັບຮ້ານ', controller.about),
-            _tile(Icons.privacy_tip_outlined, 'ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ', controller.about),
-            _tile(Icons.description_outlined, 'ເງື່ອນໄຂການໃຊ້ບໍລິການ', controller.about, last: true),
+            _tile(Icons.privacy_tip_outlined, 'ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ',
+                controller.about),
+            _tile(Icons.description_outlined, 'ເງື່ອນໄຂການໃຊ້ບໍລິການ',
+                controller.about,
+                last: true),
           ]),
           if (controller.isLoggedIn) ...[
             SizedBox(height: 20.h),
@@ -88,7 +97,10 @@ class SettingsView extends GetView<SettingsController> {
                 child: Center(
                   child: Text(
                     'ອອກຈາກລະບົບ',
-                    style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w700, color: AppColors.danger),
+                    style: TextStyle(
+                        fontSize: 13.sp,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.danger),
                   ),
                 ),
               ),
@@ -113,18 +125,24 @@ class SettingsView extends GetView<SettingsController> {
             padding: EdgeInsets.only(left: 4.w, bottom: 8.h),
             child: Text(
               title,
-              style: TextStyle(fontSize: 11.5.sp, fontWeight: FontWeight.w700, color: AppColors.textHint),
+              style: TextStyle(
+                  fontSize: 11.5.sp,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.textHint),
             ),
           ),
           Container(
             padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 4.h),
-            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16.r)),
+            decoration: BoxDecoration(
+                color: Colors.white, borderRadius: BorderRadius.circular(16.r)),
             child: Column(children: children),
           ),
         ],
       );
 
-  Widget _tile(IconData icon, String label, VoidCallback onTap, {bool last = false}) => Column(
+  Widget _tile(IconData icon, String label, VoidCallback onTap,
+          {bool last = false}) =>
+      Column(
         children: [
           InkWell(
             onTap: onTap,
@@ -135,25 +153,32 @@ class SettingsView extends GetView<SettingsController> {
                   Icon(icon, size: 17.r, color: AppColors.textSecondary),
                   SizedBox(width: 12.w),
                   Expanded(
-                    child: Text(label, style: TextStyle(fontSize: 12.5.sp, fontWeight: FontWeight.w500)),
+                    child: Text(label,
+                        style: TextStyle(
+                            fontSize: 12.5.sp, fontWeight: FontWeight.w500)),
                   ),
-                  Icon(Icons.chevron_right_rounded, size: 18.r, color: AppColors.textHint),
+                  Icon(Icons.chevron_right_rounded,
+                      size: 18.r, color: AppColors.textHint),
                 ],
               ),
             ),
           ),
-          if (!last) Divider(height: 1, color: AppColors.divider),
+          if (!last) const Divider(height: 1, color: AppColors.divider),
         ],
       );
 
-  Widget _switchTile(IconData icon, String label, bool value, ValueChanged<bool> onChanged) => Padding(
+  Widget _switchTile(IconData icon, String label, bool value,
+          ValueChanged<bool> onChanged) =>
+      Padding(
         padding: EdgeInsets.symmetric(vertical: 4.h),
         child: Row(
           children: [
             Icon(icon, size: 17.r, color: AppColors.textSecondary),
             SizedBox(width: 12.w),
             Expanded(
-              child: Text(label, style: TextStyle(fontSize: 12.5.sp, fontWeight: FontWeight.w500)),
+              child: Text(label,
+                  style: TextStyle(
+                      fontSize: 12.5.sp, fontWeight: FontWeight.w500)),
             ),
             Switch(
               value: value,

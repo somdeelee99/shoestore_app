@@ -5,6 +5,7 @@ import 'package:shoestore_app/app/modules/auth/login/controllers/login_controlle
 import 'package:shoestore_app/app/modules/categories/controllers/categories_controller.dart';
 
 import 'package:shoestore_app/app/modules/chat/controllers/chat_controller.dart';
+import 'package:shoestore_app/app/modules/home/controllers/home_controller.dart';
 import 'package:shoestore_app/app/modules/orders/list/controllers/orders_controller.dart';
 import 'package:shoestore_app/app/modules/profile/main/controllers/profile_controller.dart';
 
@@ -40,6 +41,10 @@ class AppBinding extends Bindings {
     );
     Get.lazyPut(
       () => ChatRepository(),
+      fenix: true,
+    );
+    Get.lazyPut(
+      () => HomeController(),
       fenix: true,
     );
   }
